@@ -1,15 +1,16 @@
 // ==========================================
-// 🔧 ISI KONFIGURASI FIREBASE KAMU DI BAWAH INI!
+// 🔧 KONFIGURASI FIREBASE (SUDAH DIPERBAIKI)
 // ==========================================
 const firebaseConfig = { 
-  apiKey : "AIzaSyAmB0fu2iszathVCmelVm00BHgJH1dfnKE" , 
-  authDomain : "bus-doni.firebaseapp.com" , 
-  projectId : "bus-doni" , 
-  storageBucket : "bus-doni.firebasestorage.app" , 
-  messagingSenderId : "458526899011" , 
-  ID aplikasi : "1:458526899011:web:996d169edf922bc35d4df6" , 
-  ID pengukuran : "G-F5ST04BQHT" 
+  apiKey: "AIzaSyAmB0fu2iszathVCmelVm00BHgJH1dfnKE", 
+  authDomain: "bus-doni.firebaseapp.com", 
+  projectId: "bus-doni", 
+  storageBucket: "bus-doni.firebasestorage.app", 
+  messagingSenderId: "458526899011", 
+  appId: "1:458526899011:web:996d169edf922bc35d4df6", 
+  measurementId: "G-F5ST04BQHT" 
 };
+
 // Inisialisasi Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
@@ -118,7 +119,6 @@ async function confirmBooking() {
     if (!name) { alert("⚠️ Silakan isi nama pemesan!"); return; }
     if (selectedSeats.size === 0) { alert("⚠️ Silakan pilih kursi terlebih dahulu!"); return; }
 
-    // Cek ulang: apakah ada kursi yang baru saja dipesan orang lain
     for (const id of selectedSeats) {
         if (seatData[id]) {
             alert(`❌ Kursi ${id} baru saja dipesan orang lain!\nSilakan pilih kursi lain.`);
@@ -129,7 +129,6 @@ async function confirmBooking() {
     }
 
     try {
-        // Simpan ke Firestore
         const updates = {};
         selectedSeats.forEach(id => updates[id] = name);
         await db.collection("buses").doc(currentBus).set(updates, { merge: true });
