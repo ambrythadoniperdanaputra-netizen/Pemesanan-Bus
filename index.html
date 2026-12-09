@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekreasi Nashrus Sunnah — Pemilihan Kursi Bus</title>
+<style>
+:root{--navy:#13294b;--blue:#2563eb;--green:#15803d;--red:#dc2626;--bg:#f3f6fb;--line:#dbe3ef;--muted:#64748b;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#10264a,#1e4780);color:#fff;padding:25px 16px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:5px 10px;font-size:11px;letter-spacing:.5px;margin-bottom:9px}
+header h1{font-size:clamp(20px,4vw,29px);margin:0 0 7px}header p{margin:0;color:#dbeafe;font-size:14px}
+main{max-width:1050px;margin:20px auto;padding:0 14px 36px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px #1e293b0a;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 13px}.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:-5px 0 14px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.metric{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}
+.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:25px;display:block;margin-top:4px}
+.bus-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bus-card{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}
+.bus-card.active{border:2px solid var(--blue);background:#eff6ff;padding:11px}
+.bus-card strong{display:block;font-size:15px}.bus-card .count{font-size:21px;font-weight:700;margin:5px 0 2px}.bus-card small{color:var(--muted)}
+.track{height:7px;border-radius:9px;background:#e2e8f0;overflow:hidden;margin-top:9px}.track i{display:block;height:100%;background:var(--blue);width:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;color:#475569;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:white;color:var(--ink)}
+button{font:inherit}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#f8fafc;color:#334155;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid #cbd5e1}
+.dot.free{background:#fff}.dot.selected{background:#16a34a;border-color:#16a34a}.dot.booked{background:#dc2626;border-color:#dc2626}
+.bus-shell{max-width:570px;margin:0 auto;border:2px solid #cbd5e1;border-radius:27px 27px 17px 17px;background:#f8fafc;padding:14px 12px 17px}
+.front{width:58%;margin:0 auto 14px;text-align:center;padding:12px;background:#dbeafe;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:11px;font-weight:700}
+.front small{display:block;font-weight:400;margin-top:3px}
+.seat-row{display:grid;grid-template-columns:1fr 1fr 34px 1fr 1fr;gap:8px;align-items:center;margin:8px 0}
+.seat{min-height:45px;border:1px solid #cbd5e1;border-bottom:4px solid #94a3b8;background:white;border-radius:9px;color:#334155;font-weight:700;font-size:13px;cursor:pointer}
+.seat:hover:not(:disabled){border-color:var(--blue);background:#eff6ff}
+.seat.selected{background:var(--green);color:white;border-color:var(--green);border-bottom-color:#166534}
+.seat.booked{background:var(--red);color:white;border-color:var(--red);border-bottom-color:#991b1b;cursor:not-allowed}
+.aisle{text-align:center;color:#94a3b8;font-size:9px;writing-mode:vertical-rl;justify-self:center;letter-spacing:1px}
+.last-row{display:grid;grid-template-columns:1fr 1fr 34px 1fr 1fr;gap:8px;margin-top:8px}
+.last-row .seat:nth-last-child(2){grid-column:4}.last-row .seat:last-child{grid-column:5}
+.rear{text-align:center;margin-top:14px;padding:9px;background:#e2e8f0;border-radius:8px;color:#475569;font-size:12px;font-weight:700}
+.selection{max-width:570px;margin:14px auto 0;padding:13px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.selection strong{font-size:18px}.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e2e8f0;color:#334155;border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}
+.danger{background:#fee2e2;color:#991b1b;border:0;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer}
+.notice{font-size:13px;line-height:1.5;color:var(--muted);margin-top:12px}
+.message{min-height:21px;font-size:13px;font-weight:700;margin-top:10px;color:var(--green)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f8fafc;color:#475569}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hidden{display:none!important}
+@media(max-width:650px){.bus-cards{grid-template-columns:repeat(2,1fr)}.summary{grid-template-columns:1fr 1fr}.summary .metric:last-child{grid-column:1/-1}.panel{padding:14px}.seat-row,.last-row{grid-template-columns:1fr 1fr 25px 1fr 1fr;gap:5px}.seat{min-height:41px;font-size:11px}.aisle{font-size:8px}.formgrid{grid-template-columns:1fr}.selection{align-items:stretch;flex-direction:column}.selection button{width:100%}}
+@media print{header{background:#fff;color:#000;border-bottom:1px solid #999}header p{color:#333}.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}main{max-width:none;margin:0}.seat{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">KEGIATAN REKREASI</div>
+  <h1>Pondok Pesantren Nashrus Sunnah</h1>
+  <p>Sistem Pemilihan Bus dan Tempat Duduk • 186 Peserta</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Ringkasan keberangkatan</h2>
+    <p class="sub">Empat armada dengan kapasitas maksimal 50 penumpang per bus.</p>
+    <div class="summary">
+      <div class="metric"><span>Total peserta terdaftar</span><strong id="totalBooked">0</strong></div>
+      <div class="metric"><span>Kursi masih tersedia</span><strong id="totalFree">200</strong></div>
+      <div class="metric"><span>Kapasitas seluruh bus</span><strong>200</strong></div>
+    </div>
+    <div class="bus-cards" id="busCards"></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Isi data peserta</h2>
+    <p class="sub">Masukkan nama, pilih armada, lalu pilih satu kursi yang masih kosong.</p>
+    <div class="formgrid">
+      <div><label for="participantName">Nama guru / karyawan</label><input id="participantName" maxlength="70" placeholder="Contoh: Ahmad Fauzi"></div>
+      <div><label for="busSelect">Pilih armada bus</label><select id="busSelect"><option value="1">Bus 1</option><option value="2">Bus 2</option><option value="3">Bus 3</option><option value="4">Bus 4</option></select></div>
+    </div>
+    <div class="message" id="message" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Pilih tempat duduk</h2>
+    <p class="sub" id="seatInstruction">Pilih kursi pada denah Bus 1. Kursi merah berarti sudah dipesan.</p>
+    <div class="legend">
+      <span><i class="dot free"></i>Kosong</span>
+      <span><i class="dot selected"></i>Pilihan Anda</span>
+      <span><i class="dot booked"></i>Sudah dipesan</span>
+    </div>
+    <div class="bus-shell">
+      <div class="front">DEPAN BUS<small>Area sopir</small></div>
+      <div id="seatMap"></div>
+      <div class="rear">BELAKANG BUS</div>
+    </div>
+    <div class="selection">
+      <div><span style="font-size:12px;color:#64748b">Kursi pilihan</span><br><strong id="selectedLabel">Belum dipilih</strong></div>
+      <button class="primary" id="confirmBtn" disabled>Konfirmasi pemesanan</button>
+    </div>
+    <p class="notice">Susunan kursi: A–B di sisi kiri, lorong di tengah, C–D di sisi kanan. Baris terakhir hanya tersedia 13C dan 13D.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Daftar peserta</h2>
+    <p class="sub">Daftar ini menampilkan semua pemesanan yang tersimpan pada browser/perangkat ini.</p>
+    <div class="admin-actions no-print">
+      <button class="secondary" id="exportBtn">Unduh daftar (CSV)</button>
+      <button class="secondary" id="printBtn">Cetak daftar</button>
+    </div>
+    <div class="tablewrap">
+      <table><thead><tr><th>No.</th><th>Nama peserta</th><th>Bus</th><th>Kursi</th><th class="no-print">Aksi panitia</th></tr></thead><tbody id="bookingTable"><tr><td colspan="5">Belum ada peserta yang memesan kursi.</td></tr></tbody></table>
+    </div>
+    <p class="notice no-print">Untuk koreksi data pada perangkat ini, panitia dapat menghapus pemesanan melalui tombol Hapus.</p>
+  </section>
+
+  <p class="notice">Penting: ini adalah prototipe yang menyimpan data secara lokal di browser. Agar 186 peserta dapat memilih kursi dari HP masing-masing dan semua orang melihat perubahan secara langsung, aplikasi perlu dipasang pada hosting dan dihubungkan ke database online. Jangan gunakan file lokal ini sebagai sistem pemesanan serentak untuk acara sebenarnya.</p>
+</main>
+<script>
+(() => {
+  const KEY='nashrus-sunnah-rekreasi-bookings-v2';
+  const seats=[];
+  for(let r=1;r<=12;r++)['A','B','C','D'].forEach(c=>seats.push(`${r}${c}`));
+  seats.push('13C','13D');
+  let bookings=[];
+  let selectedSeat=null;
+  let selectedBus=1;
+  try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))bookings=saved;}catch(e){bookings=[];}
+  const $=id=>document.getElementById(id);
+  const busName=n=>`Bus ${n}`;
+  function persist(){localStorage.setItem(KEY,JSON.stringify(bookings));}
+  function bookedForBus(n){return bookings.filter(x=>Number(x.bus)===Number(n));}
+  function seatTaken(bus,seat){return bookings.some(x=>Number(x.bus)===Number(bus)&&x.seat===seat);}
+  function say(t,error=false){$('message').textContent=t;$('message').style.color=error?'#b91c1c':'#15803d';}
+  function renderCards(){
+    const root=$('busCards');root.innerHTML='';
+    for(let n=1;n<=4;n++){
+      const count=bookedForBus(n).length,free=50-count;
+      const b=document.createElement('button');b.type='button';b.className='bus-card'+(n===selectedBus?' active':'');
+      b.innerHTML=`<strong>${busName(n)}</strong><div class="count">${count}<span style="font-size:12px;font-weight:400;color:#64748b"> / 50 terisi</span></div><small>${free} kursi tersedia</small><div class="track"><i style="width:${count*2}%"></i></div>`;
+      b.addEventListener('click',()=>changeBus(n));root.appendChild(b);
+    }
+    const total=bookings.length;$('totalBooked').textContent=total;$('totalFree').textContent=200-total;
+  }
+  function makeSeat(bus,id){
+    const btn=document.createElement('button');btn.type='button';btn.className='seat';btn.textContent=id;
+    const booking=bookings.find(x=>Number(x.bus)===Number(bus)&&x.seat===id);
+    if(booking){btn.classList.add('booked');btn.disabled=true;btn.title=`Dipesan oleh ${booking.name}`;btn.setAttribute('aria-label',`${id}, sudah dipesan`);}
+    else if(selectedSeat===id){btn.classList.add('selected');btn.setAttribute('aria-pressed','true');}
+    else btn.setAttribute('aria-label',`${id}, kosong`);
+    btn.addEventListener('click',()=>{
+      if(seatTaken(bus,id))return;
+      selectedSeat=selectedSeat===id?null:id;
+      $('selectedLabel').textContent=selectedSeat?`${busName(bus)} — ${selectedSeat}`:'Belum dipilih';
+      $('confirmBtn').disabled=!selectedSeat;
+      renderSeats();
+    });
+    return btn;
+  }
+  function renderSeats(){
+    const root=$('seatMap');root.innerHTML='';
+    for(let r=1;r<=12;r++){
+      const row=document.createElement('div');row.className='seat-row';
+      ['A','B','AISLE','C','D'].forEach(c=>{
+        if(c==='AISLE'){const a=document.createElement('div');a.className='aisle';a.textContent='LORONG';row.appendChild(a);}
+        else row.appendChild(makeSeat(selectedBus,`${r}${c}`));
+      });root.appendChild(row);
+    }
+    const last=document.createElement('div');last.className='last-row';
+    ['spacer','spacer','aisle','13C','13D'].forEach(x=>{
+      if(x==='spacer')last.appendChild(document.createElement('div'));
+      else if(x==='aisle'){const a=document.createElement('div');a.className='aisle';a.textContent='LORONG';last.appendChild(a);}
+      else last.appendChild(makeSeat(selectedBus,x));
+    });
+    root.appendChild(last);
+    $('seatInstruction').textContent=`Pilih kursi pada denah ${busName(selectedBus)}. Kursi merah berarti sudah dipesan.`;
+  }
+  function renderTable(){
+    const body=$('bookingTable');body.innerHTML='';
+    const sorted=[...bookings].sort((a,b)=>a.bus-b.bus||seats.indexOf(a.seat)-seats.indexOf(b.seat));
+    if(!sorted.length){body.innerHTML='<tr><td colspan="5">Belum ada peserta yang memesan kursi.</td></tr>';return;}
+    sorted.forEach((x,i)=>{
+      const tr=document.createElement('tr');
+      [String(i+1),x.name,busName(x.bus),x.seat].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+      const td=document.createElement('td');td.className='no-print';
+      const del=document.createElement('button');del.className='danger';del.textContent='Hapus';del.type='button';
+      del.addEventListener('click',()=>{if(confirm(`Hapus pemesanan ${x.name} — ${busName(x.bus)} kursi ${x.seat}?`)){bookings=bookings.filter(y=>y.id!==x.id);if(Number(selectedBus)===Number(x.bus)&&selectedSeat===x.seat)selectedSeat=null;persist();renderAll();say('Pemesanan berhasil dihapus.');}});
+      td.appendChild(del);tr.appendChild(td);body.appendChild(tr);
+    });
+  }
+  function renderAll(){renderCards();renderSeats();renderTable();$('selectedLabel').textContent=selectedSeat?`${busName(selectedBus)} — ${selectedSeat}`:'Belum dipilih';$('confirmBtn').disabled=!selectedSeat;}
+  function changeBus(n){selectedBus=n;selectedSeat=null;$('busSelect').value=String(n);renderAll();say(`Anda memilih ${busName(n)}.`);}
+  $('busSelect').addEventListener('change',e=>changeBus(Number(e.target.value)));
+  $('confirmBtn').addEventListener('click',()=>{
+    const name=$('participantName').value.trim();
+    if(!name){say('Masukkan nama peserta terlebih dahulu.',true);$('participantName').focus();return;}
+    if(!selectedSeat){say('Pilih kursi terlebih dahulu.',true);return;}
+    if(seatTaken(selectedBus,selectedSeat)){selectedSeat=null;renderAll();say('Kursi sudah dipesan. Silakan pilih kursi lain.',true);return;}
+    if(bookedForBus(selectedBus).length>=50){say('Bus ini sudah penuh. Silakan pilih bus lain.',true);return;}
+    bookings.push({id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,name,bus:selectedBus,seat:selectedSeat});
+    const doneSeat=selectedSeat,doneBus=selectedBus;selectedSeat=null;persist();renderAll();$('participantName').value='';
+    say(`Pemesanan berhasil: ${name}, ${busName(doneBus)}, kursi ${doneSeat}.`);
+  });
+  $('exportBtn').addEventListener('click',()=>{
+    if(!bookings.length){say('Belum ada data untuk diunduh.',true);return;}
+    const rows=[['No','Nama Peserta','Bus','Kursi'],...bookings.slice().sort((a,b)=>a.bus-b.bus||seats.indexOf(a.seat)-seats.indexOf(b.seat)).map((x,i)=>[i+1,x.name,busName(x.bus),x.seat])];
+    const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daftar-peserta-rekreasi-nashrus-sunnah.csv';a.click();URL.revokeObjectURL(url);
+  });
+  $('printBtn').addEventListener('click',()=>window.print());
+  renderAll();
+})();
+</script>
+</body>
+</html>
